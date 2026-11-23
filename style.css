@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    YUVA 2026 Website Stylesheet
    Created By: Antigravity Code Assistant & VSM Team
    ========================================================================== */
@@ -1321,6 +1321,293 @@ footer {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ==========================================================================
+   Competitions Under Manthan
+   ========================================================================== */
+.competitions-section {
+  margin-top: 5rem;
+  margin-bottom: 5rem;
+}
+
+.competitions-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.competition-nav-pill {
+  padding: 0.7rem 1.4rem;
+  background-color: var(--white);
+  border: 1px solid var(--gray-light);
+  border-radius: 30px;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.competition-nav-pill:hover,
+.competition-nav-pill.active {
+  background-color: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.competition-nav-pill .pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--saffron);
+}
+
+.competition-card {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-light);
+  margin-bottom: 3.5rem;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  scroll-margin-top: 100px;
+}
+
+.competition-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.competition-poster-wrap {
+  position: relative;
+  background-color: var(--white);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2rem 1.75rem;
+  border-right: 1px solid var(--gray-light);
+}
+
+.competition-poster-img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(16, 28, 54, 0.08);
+  display: block;
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.competition-card:hover .competition-poster-img {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.competition-poster-overlay {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.competition-poster-overlay .btn {
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.competition-details {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.competition-header {
+  border-bottom: 1px solid var(--gray-light);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.competition-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: rgba(255, 94, 20, 0.12);
+  color: var(--saffron);
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  margin-bottom: 0.75rem;
+}
+
+.competition-header h3 {
+  font-size: 1.85rem;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+  font-family: 'Cinzel', serif;
+}
+
+.competition-tagline {
+  font-size: 1rem;
+  color: var(--saffron);
+  font-weight: 600;
+  margin: 0;
+}
+
+.competition-desc {
+  font-size: 1rem;
+  color: var(--gray-dark);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.competition-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  background-color: var(--cream);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 1.75rem;
+  border: 1px solid rgba(16, 28, 54, 0.08);
+}
+
+.competition-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.competition-meta-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  font-weight: 700;
+  color: var(--gray-dark);
+  margin-bottom: 0.25rem;
+}
+
+.competition-meta-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.competition-meta-value.highlight {
+  color: var(--saffron);
+}
+
+.competition-section-subtitle {
+  font-size: 1.05rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 1rem 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.competition-features-list {
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.competition-features-list li {
+  font-size: 0.95rem;
+  color: var(--gray-dark);
+  margin-bottom: 0.5rem;
+  line-height: 1.55;
+}
+
+.competition-features-list li strong {
+  color: var(--navy);
+}
+
+.competition-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.competition-category-box {
+  background-color: var(--gray-light);
+  border-radius: var(--border-radius);
+  padding: 1.15rem;
+  border-top: 3px solid var(--saffron);
+}
+
+.competition-category-box h5 {
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+.competition-category-box p {
+  font-size: 0.88rem;
+  color: var(--gray-dark);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.competition-coordinators {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--gray-light);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.competition-coordinators-list {
+  font-size: 0.9rem;
+  color: var(--gray-dark);
+}
+
+.competition-coordinators-list strong {
+  color: var(--navy);
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.25rem;
+}
+
+.competition-coordinators-list a {
+  color: var(--navy);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.competition-coordinators-list a:hover {
+  color: var(--saffron);
+}
+
+.competition-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   h1 { font-size: 2.25rem; }
@@ -1329,6 +1616,10 @@ footer {
   .other-events-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
   .footer-col:last-child { grid-column: span 2; }
+  .competition-card { grid-template-columns: 1fr; }
+  .competition-poster-wrap { padding: 2rem 1.5rem 0.5rem; border-right: none; border-bottom: 1px solid var(--gray-light); }
+  .competition-poster-img { max-width: 280px; }
+  .competition-categories-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
