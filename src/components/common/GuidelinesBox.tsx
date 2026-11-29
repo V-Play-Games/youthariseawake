@@ -1,5 +1,6 @@
 import type { GuidelinesCta, RichTextContent } from '../../types';
 import { ActionButton } from './ActionButton';
+import { Reveal } from './Reveal';
 import { RichText } from './RichText';
 
 interface GuidelinesBoxProps {
@@ -22,9 +23,9 @@ export function GuidelinesBox({
   const ListTag = ordered ? 'ol' : 'ul';
 
   return (
-    <div
+    <Reveal
       id={id}
-      className={`bg-white rounded-[12px] p-8 md:p-12 shadow-yuva-md mt-8 scroll-mt-24 ${className}`.trim()}
+      className={`bg-white rounded-xl p-8 md:p-12 shadow-yuva-md mt-8 scroll-mt-24 ${className}`.trim()}
     >
       <h3 className="text-[1.6rem] mb-6 border-b-2 border-saffron pb-2">
         {title}
@@ -44,7 +45,7 @@ export function GuidelinesBox({
 
       {cta && (
         <div
-          className={`bg-gray-light rounded-[12px] ${
+          className={`bg-gray-light rounded-xl ${
             cta.centered
               ? 'text-center p-8 mt-8'
               : 'flex flex-wrap gap-6 items-center justify-between px-8 py-6'
@@ -99,6 +100,6 @@ export function GuidelinesBox({
           )}
         </div>
       )}
-    </div>
+    </Reveal>
   );
 }

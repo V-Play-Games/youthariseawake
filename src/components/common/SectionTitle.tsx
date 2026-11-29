@@ -1,3 +1,5 @@
+import { Reveal } from './Reveal';
+
 interface SectionTitleProps {
   title: string;
   subtitle?: string;
@@ -10,7 +12,7 @@ export function SectionTitle({
   className = '',
 }: SectionTitleProps) {
   return (
-    <div className={`text-center mb-14 relative ${className}`.trim()}>
+    <Reveal className={`text-center mb-14 relative ${className}`.trim()}>
       <h2 className="text-[1.85rem] md:text-[2.5rem] text-navy mb-2">
         {title}
       </h2>
@@ -21,6 +23,6 @@ export function SectionTitle({
         aria-hidden="true"
         className="block w-20 h-1 bg-saffron mx-auto mt-4 rounded-[2px]"
       />
-    </div>
+    </Reveal>
   );
 }

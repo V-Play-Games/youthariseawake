@@ -1,4 +1,5 @@
 import type { Coordinator } from '../../types';
+import { Reveal } from './Reveal';
 
 interface CoordinatorCardProps {
   title: string;
@@ -14,7 +15,7 @@ export function CoordinatorCard({
   email,
 }: CoordinatorCardProps) {
   return (
-    <div className="mt-16 bg-white rounded-[12px] p-8 md:p-10 shadow-yuva-sm border border-gray-light">
+    <Reveal className="mt-16 bg-white rounded-xl p-8 md:p-10 shadow-yuva-sm border border-gray-light">
       <h3 className="text-[1.75rem] mb-4">{title}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <div>
@@ -47,6 +48,6 @@ export function CoordinatorCard({
           </p>
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }

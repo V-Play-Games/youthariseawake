@@ -1,6 +1,10 @@
 import type { MouseEventHandler, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { YUVA_EASE } from '../../lib/motion';
 import type { ButtonSize, ButtonVariant } from '../../types';
+
+const MotionLink = motion.create(Link);
 
 interface ActionButtonProps {
   label?: string;
@@ -18,11 +22,11 @@ interface ActionButtonProps {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-saffron text-white shadow-[0_4px_15px_rgba(249,115,22,0.3)] hover:bg-saffron-hover hover:text-white hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(249,115,22,0.4)]',
+    'bg-saffron text-white shadow-[0_4px_15px_rgba(249,115,22,0.3)] hover:bg-saffron-hover hover:text-white hover:shadow-[0_6px_20px_rgba(249,115,22,0.4)]',
   secondary:
-    'bg-navy text-white shadow-[0_4px_15px_rgba(16,28,54,0.2)] hover:bg-navy-hover hover:text-white hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(16,28,54,0.3)]',
+    'bg-navy text-white shadow-[0_4px_15px_rgba(16,28,54,0.2)] hover:bg-navy-hover hover:text-white hover:shadow-[0_6px_20px_rgba(16,28,54,0.3)]',
   outline:
-    'bg-transparent border-2 border-saffron text-saffron hover:bg-saffron hover:text-white hover:-translate-y-0.5',
+    'bg-transparent border-2 border-saffron text-saffron hover:bg-saffron hover:text-white',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -45,38 +49,54 @@ export function ActionButton({
   type = 'button',
 }: ActionButtonProps) {
   const baseClasses =
-    'inline-flex items-center justify-center font-sans font-semibold rounded-[30px] cursor-pointer transition-all duration-300 gap-2 no-underline';
+    'inline-flex items-center justify-center font-sans font-semibold rounded-[30px] cursor-pointer gap-2 no-underline transition-colors duration-200';
   const combinedClasses =
     `${baseClasses} ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`.trim();
   const content = children ?? label;
+  const motionProps = {
+    whileHover: { y: -2 },
+    whileTap: { scale: 0.98 },
+    transition: { duration: 0.2, ease: YUVA_EASE },
+  };
 
   if (to) {
     return (
-      <Link to={to} className={combinedClasses} onClick={onClick}>
+      <MotionLink
+        to={to}
+        className={combinedClasses}
+        onClick={onClick}
+        {...motionProps}
+      >
         {content}
-      </Link>
+      </MotionLink>
     );
   }
 
   if (href) {
     const isNewTab = external || !download;
     return (
-      <a
+      <motion.a
         href={href}
         target={isNewTab ? '_blank' : undefined}
         rel={isNewTab ? 'noopener noreferrer' : undefined}
         download={download || undefined}
         className={combinedClasses}
         onClick={onClick}
+        {...motionProps}
       >
         {content}
-      </a>
+      </motion.a>
     );
   }
 
   return (
-    <button type={type} className={combinedClasses} onClick={onClick}>
+    <motion.button
+      type={type}
+      className={combinedClasses}
+      onClick={onClick}
+      {...motionProps}
+    >
       {content}
-    </button>
+    </motion.button>
   );
 }

@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { heroContainerVariants, heroItemVariants } from '../../lib/motion';
 
 interface PageHeroProps {
   title: string;
@@ -14,14 +16,25 @@ export function PageHero({ title, subtitle }: PageHeroProps) {
           "linear-gradient(135deg, rgba(16, 28, 54, 0.85) 40%, rgba(10, 18, 38, 0.5)), url('/img/backgrounds/yuva_2024.jpg')",
       }}
     >
-      <div className="w-full max-w-[1200px] mx-auto px-6">
-        <h1 className="text-white text-[2.25rem] md:text-[3rem] font-extrabold mb-2">
+      <motion.div
+        variants={heroContainerVariants}
+        initial="hidden"
+        animate="visible"
+        className="w-full max-w-[1200px] mx-auto px-6"
+      >
+        <motion.h1
+          variants={heroItemVariants}
+          className="text-white text-[2.25rem] md:text-[3rem] font-extrabold mb-2"
+        >
           {title}
-        </h1>
-        <div className="text-[1.35rem] text-gold font-display font-semibold">
+        </motion.h1>
+        <motion.div
+          variants={heroItemVariants}
+          className="text-[1.35rem] text-gold font-display font-semibold"
+        >
           {subtitle}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

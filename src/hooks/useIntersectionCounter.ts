@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import { animate, useInView } from 'framer-motion';
 import type { StatItem } from '../types';
 
 interface UseIntersectionCounterResult {
@@ -10,62 +11,30 @@ export function useIntersectionCounter(
   stats: readonly StatItem[],
 ): UseIntersectionCounterResult {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const hasTriggeredRef = useRef(false);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const [counts, setCounts] = useState<number[]>(() =>
     stats.map((item) => item.target),
   );
 
   useEffect(() => {
-    const element = sectionRef.current;
-    if (!element || hasTriggeredRef.current) return;
+    if (!isInView) return;
 
-    let timerId: ReturnType<typeof setInterval> | null = null;
-
-    const startAnimation = () => {
-      const duration = 2000;
-      const stepTime = 30;
-      const steps = duration / stepTime;
-      let currentStep = 0;
-
-      setCounts(stats.map(() => 0));
-
-      timerId = setInterval(() => {
-        currentStep += 1;
-        const progress = Math.min(currentStep / steps, 1);
-
+    const controls = animate(0, 1, {
+      duration: 2,
+      ease: 'easeOut',
+      onUpdate: (progress) => {
         setCounts(
           stats.map((item) =>
             progress >= 1 ? item.target : Math.floor(item.target * progress),
           ),
         );
-
-        if (progress >= 1 && timerId) {
-          clearInterval(timerId);
-          timerId = null;
-        }
-      }, stepTime);
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasTriggeredRef.current) {
-            hasTriggeredRef.current = true;
-            observer.unobserve(entry.target);
-            startAnimation();
-          }
-        });
       },
-      { threshold: 0.2 },
-    );
-
-    observer.observe(element);
+    });
 
     return () => {
-      observer.disconnect();
-      if (timerId) clearInterval(timerId);
+      controls.stop();
     };
-  }, [stats]);
+  }, [isInView, stats]);
 
   return { sectionRef, counts };
 }

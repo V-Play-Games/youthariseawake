@@ -1,3 +1,5 @@
+import { Reveal } from './Reveal';
+
 interface ThemeBoxProps {
   label: string;
   quote: string;
@@ -17,7 +19,8 @@ export function ThemeBox({
     accent === 'navy' ? 'border-l-navy' : 'border-l-saffron';
 
   return (
-    <div
+    <Reveal
+      y={large ? 24 : 0}
       className={`bg-gray-light border-l-4 ${borderClass} rounded-r-[12px] ${
         large ? 'p-8 mb-16' : 'px-5 py-4 mb-7'
       } ${className}`.trim()}
@@ -36,6 +39,6 @@ export function ThemeBox({
       >
         {quote}
       </h4>
-    </div>
+    </Reveal>
   );
 }

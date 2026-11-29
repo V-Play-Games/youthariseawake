@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { SITE_CONFIG } from '../../data/siteConfig';
+import { YUVA_EASE } from '../../lib/motion';
 
 export function Footer() {
   const { address, quickLinks, copyrightYear, teamName, orgFootnote } =
@@ -38,14 +40,16 @@ export function Footer() {
             <ul className="list-none space-y-3">
               {SITE_CONFIG.socialLinks.map((social) => (
                 <li key={social.id}>
-                  <a
+                  <motion.a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#94a3b8] font-medium transition-all duration-200 hover:text-saffron hover:pl-1"
+                    whileHover={{ x: 4 }}
+                    transition={{ duration: 0.18, ease: YUVA_EASE }}
+                    className="inline-block text-[#94a3b8] font-medium transition-colors duration-200 hover:text-saffron"
                   >
                     {social.label}
-                  </a>
+                  </motion.a>
                 </li>
               ))}
             </ul>
@@ -58,14 +62,16 @@ export function Footer() {
             <ul className="list-none space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <motion.a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#94a3b8] font-medium transition-all duration-200 hover:text-saffron hover:pl-1"
+                    whileHover={{ x: 4 }}
+                    transition={{ duration: 0.18, ease: YUVA_EASE }}
+                    className="inline-block text-[#94a3b8] font-medium transition-colors duration-200 hover:text-saffron"
                   >
                     {link.label}
-                  </a>
+                  </motion.a>
                 </li>
               ))}
             </ul>
