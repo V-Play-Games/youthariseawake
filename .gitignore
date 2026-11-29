@@ -2,3 +2,10 @@
 /shelf/
 /workspace.xml
 .idea
+
+# Node / Vite build outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
