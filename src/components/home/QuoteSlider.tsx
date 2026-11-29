@@ -13,7 +13,7 @@ export function QuoteSlider() {
     return () => clearInterval(interval);
   }, [timerKey]);
 
-  const handleSelectQuote = (index) => {
+  const handleSelectQuote = (index: number) => {
     setActiveIndex(index);
     setTimerKey((prev) => prev + 1);
   };

@@ -1,4 +1,10 @@
-export function PrizeGrid({ prizes }) {
+import type { PrizeItem } from '../../types';
+
+interface PrizeGridProps {
+  prizes: PrizeItem[];
+}
+
+export function PrizeGrid({ prizes }: PrizeGridProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
       {prizes.map((prize) => (

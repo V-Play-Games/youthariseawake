@@ -1,9 +1,14 @@
+import type { FlagshipEvent } from '../../types';
 import { ActionButton } from '../common/ActionButton';
 import { CalendarIcon } from '../common/Icons';
 import { RichText } from '../common/RichText';
 import { ThemeBox } from '../common/ThemeBox';
 
-export function FlagshipEventCard({ event }) {
+interface FlagshipEventCardProps {
+  event: FlagshipEvent;
+}
+
+export function FlagshipEventCard({ event }: FlagshipEventCardProps) {
   const headerGradient =
     event.variant === 'manthan'
       ? 'bg-gradient-to-br from-navy to-[#1e3a8a]'

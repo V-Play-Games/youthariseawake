@@ -1,4 +1,10 @@
-export function SubthemeCard({ subtheme }) {
+import type { SubthemeItem } from '../../types';
+
+interface SubthemeCardProps {
+  subtheme: SubthemeItem;
+}
+
+export function SubthemeCard({ subtheme }: SubthemeCardProps) {
   return (
     <div className="bg-white rounded-[12px] p-9 shadow-yuva-sm border-l-[5px] border-l-navy transition-all duration-300 hover:-translate-y-1 hover:shadow-yuva-md hover:border-l-saffron">
       <span className="block text-[2.5rem] font-display font-bold text-[rgba(16,28,54,0.1)] leading-none mb-2">

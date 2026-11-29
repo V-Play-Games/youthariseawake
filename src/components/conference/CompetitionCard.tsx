@@ -1,8 +1,13 @@
+import type { CompetitionItem } from '../../types';
 import { ActionButton } from '../common/ActionButton';
 import { CompetitionSectionIcon } from '../common/Icons';
 import { RichText } from '../common/RichText';
 
-export function CompetitionCard({ competition }) {
+interface CompetitionCardProps {
+  competition: CompetitionItem;
+}
+
+export function CompetitionCard({ competition }: CompetitionCardProps) {
   return (
     <div
       id={competition.id}

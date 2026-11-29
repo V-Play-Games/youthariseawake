@@ -1,4 +1,12 @@
-export function CompetitionNavPills({ competitions }) {
+import type { CompetitionItem } from '../../types';
+
+interface CompetitionNavPillsProps {
+  competitions: CompetitionItem[];
+}
+
+export function CompetitionNavPills({
+  competitions,
+}: CompetitionNavPillsProps) {
   return (
     <div className="flex flex-wrap gap-3 justify-center mt-8 mb-14">
       {competitions.map((comp) => (

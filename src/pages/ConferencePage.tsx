@@ -36,7 +36,6 @@ export function ConferencePage() {
 
       <section className="py-20">
         <div className="w-full max-w-[1200px] mx-auto px-6">
-          {/* About & Poster */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-start mb-16">
             <div>
               <h2 className="text-left text-[1.85rem] md:text-[2.25rem] mb-4">
@@ -63,7 +62,6 @@ export function ConferencePage() {
             large
           />
 
-          {/* Subthemes */}
           <SectionTitle
             title="Conference Subthemes"
             subtitle="Explore the four primary intellectual pillars of the conference"
@@ -75,7 +73,6 @@ export function ConferencePage() {
             ))}
           </div>
 
-          {/* Manthan Competitions (deduplicated) */}
           <div id="competitions" className="my-20 scroll-mt-24">
             <SectionTitle
               title="Competitions Under Manthan"
@@ -92,14 +89,12 @@ export function ConferencePage() {
             ))}
           </div>
 
-          {/* Paper Submission Guidelines */}
           <GuidelinesBox
             title={PAPER_GUIDELINES.title}
             items={PAPER_GUIDELINES.items}
             cta={PAPER_GUIDELINES.cta}
           />
 
-          {/* Accommodation */}
           <GuidelinesBox
             id={CONFERENCE_ACCOMMODATION.id}
             title={CONFERENCE_ACCOMMODATION.title}
@@ -108,7 +103,6 @@ export function ConferencePage() {
             className="mt-12"
           />
 
-          {/* Coordinators */}
           <CoordinatorCard
             title={CONFERENCE_CONTACT.title}
             roleHeading={CONFERENCE_CONTACT.roleHeading}

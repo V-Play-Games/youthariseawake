@@ -1,7 +1,8 @@
 import { SITE_CONFIG } from '../../data/siteConfig';
+import type { SocialPlatformId } from '../../types';
 import { SocialIcon } from '../common/Icons';
 
-const BRAND_HOVER_CLASS = {
+const BRAND_HOVER_CLASS: Record<SocialPlatformId, string> = {
   facebook: 'hover:bg-[#1877f2]',
   instagram: 'hover:bg-[#e1306c]',
   youtube: 'hover:bg-[#ff0000]',
@@ -25,7 +26,7 @@ export function SocialStrip() {
             rel="noopener noreferrer"
             aria-label={social.label}
             className={`w-[55px] h-[55px] rounded-full bg-gray-light flex items-center justify-center transition-all duration-300 shadow-yuva-sm text-navy hover:-translate-y-1 hover:shadow-yuva-md hover:text-white ${
-              BRAND_HOVER_CLASS[social.id] || 'hover:bg-navy'
+              BRAND_HOVER_CLASS[social.id]
             }`}
           >
             <SocialIcon id={social.id} />

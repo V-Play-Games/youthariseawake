@@ -1,4 +1,14 @@
-export function DebateMotionCard({ label, english, hindi }) {
+interface DebateMotionCardProps {
+  label: string;
+  english: string;
+  hindi: string;
+}
+
+export function DebateMotionCard({
+  label,
+  english,
+  hindi,
+}: DebateMotionCardProps) {
   return (
     <div className="bg-white rounded-[12px] p-8 md:p-10 shadow-yuva-md border-t-[5px] border-t-saffron text-center mb-14">
       <span className="inline-block text-[0.85rem] font-bold uppercase tracking-[1.5px] text-saffron mb-3">

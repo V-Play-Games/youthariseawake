@@ -1,4 +1,10 @@
-export function DignitaryCard({ dignitary }) {
+import type { DignitaryItem } from '../../types';
+
+interface DignitaryCardProps {
+  dignitary: DignitaryItem;
+}
+
+export function DignitaryCard({ dignitary }: DignitaryCardProps) {
   return (
     <div className="bg-white rounded-[12px] overflow-hidden shadow-yuva-sm border border-gray-light transition-all duration-300 flex flex-col text-center hover:-translate-y-1.5 hover:shadow-yuva-md hover:border-saffron group">
       <div className="h-[320px] overflow-hidden bg-navy-light relative">

@@ -1,7 +1,14 @@
 import { useState } from 'react';
+import type { DignitaryItem } from '../../types';
 import { DignitaryCard } from './DignitaryCard';
 
-export function PastDignitariesAccordion({ dignitaries }) {
+interface PastDignitariesAccordionProps {
+  dignitaries: DignitaryItem[];
+}
+
+export function PastDignitariesAccordion({
+  dignitaries,
+}: PastDignitariesAccordionProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (

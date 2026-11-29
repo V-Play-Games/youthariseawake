@@ -13,7 +13,9 @@ export function HeroSection() {
         <div className="max-w-[700px] z-[2] relative">
           <span
             className="inline-block bg-saffron text-white px-4 py-1.5 font-bold text-[0.85rem] rounded-[30px] uppercase tracking-[2px] mb-6"
-            style={{ animation: 'fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both' }}
+            style={{
+              animation: 'fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both',
+            }}
           >
             {HERO_DATA.tag}
           </span>
@@ -54,7 +56,11 @@ export function HeroSection() {
             }}
           >
             <ActionButton label="Explore Events" to="/#events" variant="primary" />
-            <ActionButton label="Connect With Us" to="/contact" variant="secondary" />
+            <ActionButton
+              label="Connect With Us"
+              to="/contact"
+              variant="secondary"
+            />
           </div>
         </div>
       </div>

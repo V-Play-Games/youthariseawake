@@ -1,4 +1,16 @@
-export function ContactInfoCard({ icon, title, children }) {
+import type { ReactNode } from 'react';
+
+interface ContactInfoCardProps {
+  icon: ReactNode;
+  title: string;
+  children: ReactNode;
+}
+
+export function ContactInfoCard({
+  icon,
+  title,
+  children,
+}: ContactInfoCardProps) {
   return (
     <div className="bg-white rounded-[12px] px-8 py-6 shadow-yuva-sm flex items-start gap-6 border-l-4 border-l-navy transition-transform duration-200 hover:translate-x-[5px] hover:border-l-saffron group">
       <div className="w-12 h-12 bg-navy-light rounded-full flex items-center justify-center shrink-0 text-navy transition-colors duration-200 group-hover:bg-saffron-light group-hover:text-saffron">
