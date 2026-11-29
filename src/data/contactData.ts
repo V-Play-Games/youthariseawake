@@ -1,15 +1,23 @@
-export const CONTACT_META = {
+import type {
+  ContactEmailsData,
+  ContactHeroData,
+  ContactPhonesData,
+  ContactVenueData,
+  PageMeta,
+} from '../types';
+
+export const CONTACT_META: PageMeta = {
   title: 'Contact Us | YUVA 2027',
   description:
     'Get in touch with Vivekanand Swadhyay Mandal for YUVA 2027 queries, registrations, venues, or coordination.',
 };
 
-export const CONTACT_HERO = {
+export const CONTACT_HERO: ContactHeroData = {
   title: 'Contact Us',
   subtitle: 'Get in Touch with Team VSM',
 };
 
-export const CONTACT_VENUE = {
+export const CONTACT_VENUE: ContactVenueData = {
   title: 'Event Venue Address',
   lines: [
     'G.B. Pant University of Agriculture & Technology, Pantnagar',
@@ -17,7 +25,7 @@ export const CONTACT_VENUE = {
   ],
 };
 
-export const CONTACT_PHONES = {
+export const CONTACT_PHONES: ContactPhonesData = {
   title: 'Phone Contacts',
   groups: [
     {
@@ -39,7 +47,7 @@ export const CONTACT_PHONES = {
   ],
 };
 
-export const CONTACT_EMAILS = {
+export const CONTACT_EMAILS: ContactEmailsData = {
   title: 'Official Email Addresses',
   items: [
     { label: 'For Conference:', email: 'iyc.pantnagar@gmail.com' },

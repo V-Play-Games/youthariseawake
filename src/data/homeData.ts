@@ -1,10 +1,21 @@
-export const HOME_META = {
+import type {
+  AboutData,
+  FlagshipEvent,
+  HeroData,
+  OtherEventItem,
+  PageMeta,
+  QuoteItem,
+  StatItem,
+  VideoGlimpseItem,
+} from '../types';
+
+export const HOME_META: PageMeta = {
   title: 'YUVA 2027 | National Youth Awakening Festival',
   description:
     'YUVA 2027 - 22nd National Youth Awakening Festival organized by Vivekanand Swadhyay Mandal, GBPUA&T Pantnagar. Commemorating Swami Vivekanand and Netaji Subhas Chandra Bose.',
 };
 
-export const HERO_DATA = {
+export const HERO_DATA: HeroData = {
   tag: 'Vivekanand Swadhyay Mandal',
   titlePrefix: 'YUVA',
   titleHighlight: '2027',
@@ -16,7 +27,7 @@ export const HERO_DATA = {
   backgroundImage: '/img/backgrounds/yuva_2025.jpg',
 };
 
-export const QUOTES_DATA = [
+export const QUOTES_DATA: QuoteItem[] = [
   {
     text: '"A brave, frank, clean-hearted, courageous and aspiring youth is the only foundation on which the future nation can be built."',
     author: '- Swami Vivekanand',
@@ -39,7 +50,7 @@ export const QUOTES_DATA = [
   },
 ];
 
-export const ABOUT_DATA = {
+export const ABOUT_DATA: AboutData = {
   eyebrow: 'Welcome to YUVA 2027',
   heading: 'Man-Making & Nation-Building',
   image: {
@@ -48,13 +59,13 @@ export const ABOUT_DATA = {
   },
 };
 
-export const STATS_DATA = [
+export const STATS_DATA: StatItem[] = [
   { target: 27, suffix: ' Yrs', label: 'Inspiring Leadership' },
   { target: 50, suffix: '+', label: 'Universities Represented' },
   { target: 3000, suffix: '+', label: 'Enthusiastic Participants' },
 ];
 
-export const FLAGSHIP_EVENTS_DATA = [
+export const FLAGSHIP_EVENTS_DATA: FlagshipEvent[] = [
   {
     id: 'manthan',
     variant: 'manthan',
@@ -116,7 +127,7 @@ export const FLAGSHIP_EVENTS_DATA = [
   },
 ];
 
-export const OTHER_EVENTS_DATA = [
+export const OTHER_EVENTS_DATA: OtherEventItem[] = [
   {
     title: 'Orator of the Zone',
     accent: 'navy',
@@ -137,7 +148,7 @@ export const OTHER_EVENTS_DATA = [
   },
 ];
 
-export const VIDEO_GLIMPSES_DATA = [
+export const VIDEO_GLIMPSES_DATA: VideoGlimpseItem[] = [
   {
     src: 'https://www.youtube.com/embed/DH2M2ppnOts',
     title: 'YUVA Festival Overview',

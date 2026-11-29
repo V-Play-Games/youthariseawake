@@ -1,17 +1,27 @@
-export const CONFERENCE_META = {
+import type {
+  CompetitionItem,
+  ConferenceAboutData,
+  ConferenceHeroData,
+  EventContactData,
+  GuidelinesData,
+  PageMeta,
+  SubthemeItem,
+} from '../types';
+
+export const CONFERENCE_META: PageMeta = {
   title: 'Manthan 2027 | National Youth Conference',
   description:
     'Manthan: 22nd National Youth Conference under YUVA 2027. Theme: Developing the Indian Model of Sustainable and Inclusive Development: Roles and Responsibilities of Indian Youth.',
 };
 
-export const CONFERENCE_HERO = {
+export const CONFERENCE_HERO: ConferenceHeroData = {
   title: 'Manthan 2027',
   editionNumber: '22',
   editionSuffix: 'nd',
   subtitleTail: 'National Youth Conference · January 12-13, 2027',
 };
 
-export const CONFERENCE_ABOUT = {
+export const CONFERENCE_ABOUT: ConferenceAboutData = {
   heading: 'About The Conference',
   paragraphs: [
     'India stands at the crossroads of its ancient cultural heritage and a dynamic digital future. Our heritage is a living force that provides national identity and unity, while our digitally native youth possess the fluency to drive innovation and growth. The central challenge is bridging these two worlds.',
@@ -29,7 +39,7 @@ export const CONFERENCE_ABOUT = {
   },
 };
 
-export const CONFERENCE_SUBTHEMES = [
+export const CONFERENCE_SUBTHEMES: SubthemeItem[] = [
   {
     number: '01',
     title:
@@ -59,7 +69,7 @@ export const CONFERENCE_SUBTHEMES = [
   },
 ];
 
-export const MANTHAN_COMPETITIONS = [
+export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
   {
     id: 'samadhan',
     pillLabel: 'SAMADHAN (Idea Pitching)',
@@ -373,7 +383,7 @@ export const MANTHAN_COMPETITIONS = [
   },
 ];
 
-export const PAPER_GUIDELINES = {
+export const PAPER_GUIDELINES: GuidelinesData = {
   title: 'Guidelines For Paper Submission',
   items: [
     [
@@ -432,7 +442,7 @@ export const PAPER_GUIDELINES = {
   },
 };
 
-export const CONFERENCE_ACCOMMODATION = {
+export const CONFERENCE_ACCOMMODATION: GuidelinesData = {
   id: 'accommodation',
   title: 'Accommodation',
   ordered: true,
@@ -447,7 +457,7 @@ export const CONFERENCE_ACCOMMODATION = {
   ],
 };
 
-export const CONFERENCE_CONTACT = {
+export const CONFERENCE_CONTACT: EventContactData = {
   title: 'Contact Info for Manthan',
   roleHeading: 'Conference Coordinators',
   coordinators: [

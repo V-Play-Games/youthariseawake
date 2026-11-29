@@ -1,17 +1,26 @@
-export const DEBATE_META = {
+import type {
+  DebateAwardsData,
+  DebateHeroData,
+  DebateMotionData,
+  EventContactData,
+  GuidelinesData,
+  PageMeta,
+} from '../types';
+
+export const DEBATE_META: PageMeta = {
   title: 'Udbhav 2027 | National Inter-University Debate Competition',
   description:
     'Udbhav: 20th National Inter-University Debate Competition under YUVA 2027. Bilingual debate platform for university students across India.',
 };
 
-export const DEBATE_HERO = {
+export const DEBATE_HERO: DebateHeroData = {
   title: 'Udbhav 2027',
   editionNumber: '20',
   editionSuffix: 'th',
   subtitleTail: 'National Inter-University Debate Competition · January 14-15, 2027',
 };
 
-export const DEBATE_MOTION = {
+export const DEBATE_MOTION: DebateMotionData = {
   label: 'Debate Motion / वाद-विवाद का विषय',
   english:
     '"AI-led development is compatible for generating mass employment opportunities for Indian youth."',
@@ -19,7 +28,7 @@ export const DEBATE_MOTION = {
     '"कृत्रिम बुद्धिमत्ता आधारित विकास भारतीय युवाओं के लिये व्यापक रोजगार के अवसर सृजित करने में संगत है।"',
 };
 
-export const DEBATE_AWARDS = {
+export const DEBATE_AWARDS: DebateAwardsData = {
   poster: {
     src: '/img/posters/udbhav-poster.png',
     alt: 'Udbhav 2027 poster',
@@ -41,7 +50,7 @@ export const DEBATE_AWARDS = {
   note: 'Note: The Pantnagar University host team competes for individual speaker prizes only.',
 };
 
-export const DEBATE_GUIDELINES = {
+export const DEBATE_GUIDELINES: GuidelinesData = {
   title: 'Debate Rules & Guidelines',
   items: [
     [
@@ -98,7 +107,7 @@ export const DEBATE_GUIDELINES = {
   },
 };
 
-export const DEBATE_ACCOMMODATION = {
+export const DEBATE_ACCOMMODATION: GuidelinesData = {
   id: 'accommodation',
   title: 'Accommodation',
   ordered: true,
@@ -113,7 +122,7 @@ export const DEBATE_ACCOMMODATION = {
   ],
 };
 
-export const DEBATE_CONTACT = {
+export const DEBATE_CONTACT: EventContactData = {
   title: 'Contact Info for Udbhav',
   roleHeading: 'Debate Coordinators',
   coordinators: [

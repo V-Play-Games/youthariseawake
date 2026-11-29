@@ -1,15 +1,25 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import type { StatItem } from '../types';
 
-export function useIntersectionCounter(stats) {
-  const sectionRef = useRef(null);
+interface UseIntersectionCounterResult {
+  sectionRef: RefObject<HTMLElement | null>;
+  counts: number[];
+}
+
+export function useIntersectionCounter(
+  stats: readonly StatItem[],
+): UseIntersectionCounterResult {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const hasTriggeredRef = useRef(false);
-  const [counts, setCounts] = useState(() => stats.map((item) => item.target));
+  const [counts, setCounts] = useState<number[]>(() =>
+    stats.map((item) => item.target),
+  );
 
   useEffect(() => {
     const element = sectionRef.current;
     if (!element || hasTriggeredRef.current) return;
 
-    let timerId = null;
+    let timerId: ReturnType<typeof setInterval> | null = null;
 
     const startAnimation = () => {
       const duration = 2000;

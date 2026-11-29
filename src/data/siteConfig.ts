@@ -1,4 +1,6 @@
-export const SITE_CONFIG = {
+import type { SiteConfig } from '../types';
+
+export const SITE_CONFIG: SiteConfig = {
   brandName: 'YUVA 2027',
   organization: 'Vivekanand Swadhyay Mandal',
   logo: {

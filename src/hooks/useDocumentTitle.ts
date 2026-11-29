@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 
-export function useDocumentTitle(title, description) {
+export function useDocumentTitle(title?: string, description?: string): void {
   useEffect(() => {
     if (title) {
       document.title = title;
     }
 
     if (description) {
-      let meta = document.querySelector('meta[name="description"]');
+      let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
       if (!meta) {
         meta = document.createElement('meta');
         meta.setAttribute('name', 'description');

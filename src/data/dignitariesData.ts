@@ -1,17 +1,23 @@
-export const DIGNITARIES_META = {
+import type {
+  DignitariesHeroData,
+  DignitaryItem,
+  PageMeta,
+} from '../types';
+
+export const DIGNITARIES_META: PageMeta = {
   title: 'Dignitaries | YUVA 2027',
   description:
     'Eminent dignitaries, thinkers, spiritual leaders, and social reformers who have graced and are gracing YUVA 2027.',
 };
 
-export const DIGNITARIES_HERO = {
+export const DIGNITARIES_HERO: DignitariesHeroData = {
   title: 'Eminent Dignitaries',
   subtitle: 'Speakers & Guests of Honour for YUVA 2027',
 };
 
-export const CURRENT_DIGNITARIES = [];
+export const CURRENT_DIGNITARIES: DignitaryItem[] = [];
 
-export const PAST_DIGNITARIES = [
+export const PAST_DIGNITARIES: DignitaryItem[] = [
   {
     name: 'Swami Atmashraddhananda',
     role: 'Secretary, Ramakrishna Mission Ashrama, Kanpur',

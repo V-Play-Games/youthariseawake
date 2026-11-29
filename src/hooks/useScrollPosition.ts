@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function useScrollPosition(threshold = 50) {
+export function useScrollPosition(threshold = 50): boolean {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
