@@ -38,7 +38,7 @@ export function DebatePage() {
       />
 
       <section className="py-20">
-        <div className="w-full max-w-[1200px] mx-auto px-6">
+        <div className="w-full max-w-300 mx-auto px-6">
           <DebateMotionCard
             label="Debate Motion / वाद-विवाद का विषय"
             english={DEBATE_MOTION.english}
@@ -46,11 +46,11 @@ export function DebatePage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-start mb-16">
-            <div className="bg-white p-6 rounded-[12px] shadow-yuva-md">
+            <div className="bg-white p-6 rounded-xl shadow-yuva-md">
               <img
                 src="/img/posters/udbhav-poster.png"
                 alt={`Udbhav ${FESTIVAL_YEAR} poster`}
-                className="w-full rounded-[12px] block"
+                className="w-full rounded-xl block"
               />
             </div>
 

@@ -54,3 +54,38 @@
     color: var(--color-navy);
   }
 }
+
+.quote-carousel-track {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  overflow-anchor: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.quote-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quote-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.quote-carousel-track[data-looping="true"] > :first-child {
+  order: clamp(
+    0,
+    var(--current) - (var(--children-count, sibling-count()) - 3),
+    1
+  );
+}
+
+.quote-carousel-track[data-looping="true"] > :last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
+}
+
