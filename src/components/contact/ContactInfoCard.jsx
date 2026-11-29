@@ -1,0 +1,13 @@
+export function ContactInfoCard({ icon, title, children }) {
+  return (
+    <div className="bg-white rounded-[12px] px-8 py-6 shadow-yuva-sm flex items-start gap-6 border-l-4 border-l-navy transition-transform duration-200 hover:translate-x-[5px] hover:border-l-saffron group">
+      <div className="w-12 h-12 bg-navy-light rounded-full flex items-center justify-center shrink-0 text-navy transition-colors duration-200 group-hover:bg-saffron-light group-hover:text-saffron">
+        {icon}
+      </div>
+      <div>
+        <h4 className="text-[1.1rem] mb-1">{title}</h4>
+        <div className="text-[0.95rem] text-gray-dark">{children}</div>
+      </div>
+    </div>
+  );
+}
