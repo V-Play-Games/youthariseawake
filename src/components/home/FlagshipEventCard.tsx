@@ -1,6 +1,8 @@
+import { motion } from 'framer-motion';
+import { Calendar } from 'lucide-react';
+import { YUVA_EASE, YUVA_VIEWPORT } from '../../lib/motion';
 import type { FlagshipEvent } from '../../types';
 import { ActionButton } from '../common/ActionButton';
-import { CalendarIcon } from '../common/Icons';
 import { RichText } from '../common/RichText';
 import { ThemeBox } from '../common/ThemeBox';
 
@@ -15,14 +17,21 @@ export function FlagshipEventCard({ event }: FlagshipEventCardProps) {
       : 'bg-gradient-to-br from-saffron to-[#e04f00]';
 
   return (
-    <div className="bg-white rounded-[12px] overflow-hidden shadow-yuva-md transition-all duration-300 flex flex-col hover:-translate-y-2 hover:shadow-yuva-lg">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={YUVA_VIEWPORT}
+      whileHover={{ y: -8 }}
+      transition={{ duration: 0.35, ease: YUVA_EASE }}
+      className="bg-white rounded-[12px] overflow-hidden shadow-yuva-md hover:shadow-yuva-lg transition-shadow duration-300 flex flex-col"
+    >
       <div className={`p-9 text-white relative ${headerGradient}`}>
         <span className="inline-block text-[0.8rem] font-bold bg-white/20 px-3 py-1 rounded-[20px] uppercase tracking-[1px] mb-3">
           {event.tag}
         </span>
         <h3 className="text-white text-[1.85rem] mb-2">{event.title}</h3>
         <div className="text-base text-gold font-semibold flex items-center gap-2">
-          <CalendarIcon />
+          <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
           {event.date}
         </div>
       </div>
@@ -51,6 +60,6 @@ export function FlagshipEventCard({ event }: FlagshipEventCardProps) {
           ))}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

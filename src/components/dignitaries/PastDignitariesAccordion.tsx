@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
+import { YUVA_EASE } from '../../lib/motion';
 import type { DignitaryItem } from '../../types';
 import { DignitaryCard } from './DignitaryCard';
 
@@ -22,28 +25,35 @@ export function PastDignitariesAccordion({
         <h3 className="text-white m-0 text-[1.25rem] md:text-[1.5rem]">
           Earlier Guests of Honour (Past Festivals)
         </h3>
-        <span
-          className={`text-[1.5rem] transition-transform duration-300 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+        <motion.span
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.25, ease: YUVA_EASE }}
+          className="inline-flex items-center justify-center shrink-0"
           aria-hidden="true"
         >
-          ▼
-        </span>
+          <ChevronDown className="w-6 h-6" />
+        </motion.span>
       </button>
 
-      {isOpen && (
-        <div
-          className="pt-8 pb-12"
-          style={{ animation: 'slideDown 0.4s ease-out both' }}
-        >
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-8 mt-8">
-            {dignitaries.map((person) => (
-              <DignitaryCard key={person.name} dignitary={person} />
-            ))}
-          </div>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: YUVA_EASE }}
+            className="overflow-hidden"
+          >
+            <div className="pt-8 pb-12">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-8 mt-8">
+                {dignitaries.map((person) => (
+                  <DignitaryCard key={person.name} dignitary={person} />
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

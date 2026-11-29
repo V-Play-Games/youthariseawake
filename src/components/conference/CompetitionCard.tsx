@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { YUVA_EASE, YUVA_VIEWPORT } from '../../lib/motion';
 import type { CompetitionItem } from '../../types';
 import { ActionButton } from '../common/ActionButton';
 import { CompetitionSectionIcon } from '../common/Icons';
@@ -9,9 +11,13 @@ interface CompetitionCardProps {
 
 export function CompetitionCard({ competition }: CompetitionCardProps) {
   return (
-    <div
+    <motion.div
       id={competition.id}
-      className="bg-white rounded-[12px] shadow-yuva-md border border-gray-light mb-14 overflow-hidden grid grid-cols-1 lg:grid-cols-[360px_1fr] transition-all duration-300 scroll-mt-[100px] hover:shadow-yuva-lg group"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={YUVA_VIEWPORT}
+      transition={{ duration: 0.6, ease: YUVA_EASE }}
+      className="bg-white rounded-[12px] shadow-yuva-md hover:shadow-yuva-lg transition-shadow duration-300 border border-gray-light mb-14 overflow-hidden grid grid-cols-1 lg:grid-cols-[360px_1fr] scroll-mt-[100px]"
     >
       <div className="relative bg-white overflow-hidden flex flex-col justify-start items-center px-7 pt-8 pb-2 lg:py-8 border-b lg:border-b-0 lg:border-r border-gray-light">
         <a
@@ -21,10 +27,12 @@ export function CompetitionCard({ competition }: CompetitionCardProps) {
           title="Click to view full poster"
           className="block w-full max-w-[280px] lg:max-w-[320px]"
         >
-          <img
+          <motion.img
             src={competition.poster}
             alt={competition.posterAlt}
-            className="w-full h-auto rounded-[12px] shadow-yuva-sm border border-[rgba(16,28,54,0.08)] block transition-all duration-500 group-hover:-translate-y-[3px] group-hover:shadow-yuva-md"
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.25, ease: YUVA_EASE }}
+            className="w-full h-auto rounded-[12px] shadow-yuva-sm hover:shadow-yuva-md transition-shadow duration-300 border border-[rgba(16,28,54,0.08)] block"
           />
         </a>
         <div className="mt-5 flex justify-center w-full pb-4 lg:pb-0">
@@ -149,6 +157,6 @@ export function CompetitionCard({ competition }: CompetitionCardProps) {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

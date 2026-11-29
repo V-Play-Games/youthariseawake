@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { HERO_DATA } from '../../data/homeData';
+import { heroContainerVariants, heroItemVariants } from '../../lib/motion';
 import { ActionButton } from '../common/ActionButton';
 
 export function HeroSection() {
@@ -10,50 +12,45 @@ export function HeroSection() {
       }}
     >
       <div className="w-full max-w-[1200px] mx-auto px-6">
-        <div className="max-w-[700px] z-[2] relative">
-          <span
+        <motion.div
+          variants={heroContainerVariants}
+          initial="hidden"
+          animate="visible"
+          className="max-w-[700px] z-[2] relative"
+        >
+          <motion.span
+            variants={heroItemVariants}
             className="inline-block bg-saffron text-white px-4 py-1.5 font-bold text-[0.85rem] rounded-[30px] uppercase tracking-[2px] mb-6"
-            style={{
-              animation: 'fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both',
-            }}
           >
             {HERO_DATA.tag}
-          </span>
+          </motion.span>
 
-          <h1
+          <motion.h1
+            variants={heroItemVariants}
             className="text-white text-[2.75rem] md:text-[4rem] font-black mb-4 leading-[1.25]"
-            style={{
-              animation: 'fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both',
-            }}
           >
             {HERO_DATA.titlePrefix}{' '}
             <span className="text-saffron">{HERO_DATA.titleHighlight}</span>
-          </h1>
+          </motion.h1>
 
-          <div
+          <motion.div
+            variants={heroItemVariants}
             className="text-[1.25rem] md:text-[1.6rem] font-display font-semibold text-gold mb-6"
-            style={{
-              animation: 'fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both',
-            }}
           >
             {HERO_DATA.editionNumber}
             <sup>{HERO_DATA.editionSuffix}</sup> {HERO_DATA.subtitleTail}
-          </div>
+          </motion.div>
 
-          <p
+          <motion.p
+            variants={heroItemVariants}
             className="text-[#e2e8f0] text-[1.15rem] mb-10"
-            style={{
-              animation: 'fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both',
-            }}
           >
             {HERO_DATA.description}
-          </p>
+          </motion.p>
 
-          <div
+          <motion.div
+            variants={heroItemVariants}
             className="flex flex-wrap gap-5"
-            style={{
-              animation: 'fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both',
-            }}
           >
             <ActionButton label="Explore Events" to="/#events" variant="primary" />
             <ActionButton
@@ -61,8 +58,8 @@ export function HeroSection() {
               to="/contact"
               variant="secondary"
             />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

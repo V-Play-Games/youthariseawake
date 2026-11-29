@@ -1,3 +1,9 @@
+import { motion } from 'framer-motion';
+import {
+  staggerGridVariants,
+  staggerItemVariants,
+  YUVA_VIEWPORT,
+} from '../../lib/motion';
 import type { PrizeItem } from '../../types';
 
 interface PrizeGridProps {
@@ -6,10 +12,17 @@ interface PrizeGridProps {
 
 export function PrizeGrid({ prizes }: PrizeGridProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+    <motion.div
+      variants={staggerGridVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={YUVA_VIEWPORT}
+      className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8"
+    >
       {prizes.map((prize) => (
-        <div
+        <motion.div
           key={prize.title}
+          variants={staggerItemVariants}
           className={`rounded-[12px] p-6 text-center border border-dashed ${
             prize.featured
               ? 'bg-saffron-light border-saffron'
@@ -26,8 +39,8 @@ export function PrizeGrid({ prizes }: PrizeGridProps) {
           >
             {prize.amount}
           </div>
-        </div>
+        </motion.div>
       ))}
-    </div>
+    </motion.div>
   );
 }

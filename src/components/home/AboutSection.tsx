@@ -1,10 +1,13 @@
+import { motion } from 'framer-motion';
 import { ABOUT_DATA } from '../../data/homeData';
+import { YUVA_EASE } from '../../lib/motion';
+import { Reveal } from '../common/Reveal';
 
 export function AboutSection() {
   return (
     <section className="py-20" id="about">
       <div className="w-full max-w-[1200px] mx-auto px-6">
-        <div className="bg-white rounded-[12px] p-8 md:p-12 shadow-yuva-md grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
+        <Reveal className="bg-white rounded-[12px] p-8 md:p-12 shadow-yuva-md grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
           <div>
             <span className="font-bold text-saffron uppercase tracking-[1px] text-[0.9rem]">
               {ABOUT_DATA.eyebrow}
@@ -38,14 +41,16 @@ export function AboutSection() {
             </p>
           </div>
 
-          <div className="rounded-[12px] overflow-hidden shadow-yuva-lg border-[6px] border-white h-[300px] md:h-[380px] group">
-            <img
+          <div className="rounded-[12px] overflow-hidden shadow-yuva-lg border-[6px] border-white h-[300px] md:h-[380px]">
+            <motion.img
               src={ABOUT_DATA.image.src}
               alt={ABOUT_DATA.image.alt}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.45, ease: YUVA_EASE }}
+              className="w-full h-full object-cover"
             />
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

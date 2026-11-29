@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { YUVA_EASE, YUVA_VIEWPORT } from '../../lib/motion';
 import type { DignitaryItem } from '../../types';
 
 interface DignitaryCardProps {
@@ -6,13 +8,22 @@ interface DignitaryCardProps {
 
 export function DignitaryCard({ dignitary }: DignitaryCardProps) {
   return (
-    <div className="bg-white rounded-[12px] overflow-hidden shadow-yuva-sm border border-gray-light transition-all duration-300 flex flex-col text-center hover:-translate-y-1.5 hover:shadow-yuva-md hover:border-saffron group">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={YUVA_VIEWPORT}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.3, ease: YUVA_EASE }}
+      className="bg-white rounded-[12px] overflow-hidden shadow-yuva-sm hover:shadow-yuva-md border border-gray-light hover:border-saffron transition-colors duration-200 flex flex-col text-center"
+    >
       <div className="h-[320px] overflow-hidden bg-navy-light relative">
-        <img
+        <motion.img
           src={dignitary.image}
           alt={dignitary.name}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          whileHover={{ scale: 1.04 }}
+          transition={{ duration: 0.45, ease: YUVA_EASE }}
+          className="w-full h-full object-cover"
         />
       </div>
 
@@ -29,6 +40,6 @@ export function DignitaryCard({ dignitary }: DignitaryCardProps) {
           </p>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }

@@ -1,3 +1,4 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
 import {
   CONTACT_EMAILS,
   CONTACT_HERO,
@@ -7,7 +8,6 @@ import {
 } from '../data/contactData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { PageHero } from '../components/common/PageHero';
-import { MailIcon, MapPinIcon, PhoneIcon } from '../components/common/Icons';
 import { ContactInfoCard } from '../components/contact/ContactInfoCard';
 import { MapEmbed } from '../components/contact/MapEmbed';
 import { SocialStrip } from '../components/contact/SocialStrip';
@@ -24,7 +24,7 @@ export function ContactPage() {
           <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-10 md:gap-12">
             <div className="flex flex-col gap-6">
               <ContactInfoCard
-                icon={<MapPinIcon />}
+                icon={<MapPin className="w-6 h-6" aria-hidden="true" />}
                 title={CONTACT_VENUE.title}
               >
                 {CONTACT_VENUE.lines.map((line) => (
@@ -35,7 +35,7 @@ export function ContactPage() {
               </ContactInfoCard>
 
               <ContactInfoCard
-                icon={<PhoneIcon />}
+                icon={<Phone className="w-6 h-6" aria-hidden="true" />}
                 title={CONTACT_PHONES.title}
               >
                 {CONTACT_PHONES.groups.map((group, idx) => (
@@ -66,7 +66,7 @@ export function ContactPage() {
               </ContactInfoCard>
 
               <ContactInfoCard
-                icon={<MailIcon />}
+                icon={<Mail className="w-6 h-6" aria-hidden="true" />}
                 title={CONTACT_EMAILS.title}
               >
                 {CONTACT_EMAILS.items.map((item) => (

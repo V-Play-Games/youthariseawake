@@ -1,4 +1,11 @@
+import { motion } from 'framer-motion';
 import { OTHER_EVENTS_DATA } from '../../data/homeData';
+import {
+  staggerGridVariants,
+  staggerItemVariants,
+  YUVA_EASE,
+  YUVA_VIEWPORT,
+} from '../../lib/motion';
 import type { OtherEventItem } from '../../types';
 import { SectionTitle } from '../common/SectionTitle';
 
@@ -17,11 +24,20 @@ export function OtherEventsSection() {
           subtitle="Providing platforms for school students, cultural, and community activities"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+        <motion.div
+          variants={staggerGridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={YUVA_VIEWPORT}
+          className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8"
+        >
           {OTHER_EVENTS_DATA.map((item) => (
-            <div
+            <motion.div
               key={item.title}
-              className={`bg-white rounded-[12px] p-8 shadow-yuva-sm border-t-4 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-yuva-md ${
+              variants={staggerItemVariants}
+              whileHover={{ y: -6 }}
+              transition={{ duration: 0.25, ease: YUVA_EASE }}
+              className={`bg-white rounded-[12px] p-8 shadow-yuva-sm hover:shadow-yuva-md border-t-4 transition-shadow duration-200 ${
                 ACCENT_TOP[item.accent]
               }`}
             >
@@ -29,9 +45,9 @@ export function OtherEventsSection() {
               <p className="text-[0.95rem] text-gray-dark m-0">
                 {item.description}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
