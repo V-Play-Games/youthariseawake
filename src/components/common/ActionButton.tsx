@@ -1,6 +1,22 @@
+import type { MouseEventHandler, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import type { ButtonSize, ButtonVariant } from '../../types';
 
-const VARIANT_CLASSES = {
+interface ActionButtonProps {
+  label?: string;
+  children?: ReactNode;
+  to?: string;
+  href?: string;
+  external?: boolean;
+  download?: boolean;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
+  type?: 'button' | 'submit' | 'reset';
+}
+
+const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     'bg-saffron text-white shadow-[0_4px_15px_rgba(249,115,22,0.3)] hover:bg-saffron-hover hover:text-white hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(249,115,22,0.4)]',
   secondary:
@@ -9,7 +25,7 @@ const VARIANT_CLASSES = {
     'bg-transparent border-2 border-saffron text-saffron hover:bg-saffron hover:text-white hover:-translate-y-0.5',
 };
 
-const SIZE_CLASSES = {
+const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: 'px-4.5 py-2 text-[0.85rem]',
   md: 'px-7 py-3 text-[0.95rem]',
   lg: 'px-8 py-3.5 text-base',
@@ -27,11 +43,12 @@ export function ActionButton({
   className = '',
   onClick,
   type = 'button',
-}) {
+}: ActionButtonProps) {
   const baseClasses =
     'inline-flex items-center justify-center font-sans font-semibold rounded-[30px] cursor-pointer transition-all duration-300 gap-2 no-underline';
-  const combinedClasses = `${baseClasses} ${VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary} ${SIZE_CLASSES[size] || SIZE_CLASSES.md} ${className}`.trim();
-  const content = children || label;
+  const combinedClasses =
+    `${baseClasses} ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`.trim();
+  const content = children ?? label;
 
   if (to) {
     return (

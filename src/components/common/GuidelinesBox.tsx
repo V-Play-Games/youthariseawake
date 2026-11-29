@@ -1,5 +1,15 @@
+import type { GuidelinesCta, RichTextContent } from '../../types';
 import { ActionButton } from './ActionButton';
 import { RichText } from './RichText';
+
+interface GuidelinesBoxProps {
+  id?: string;
+  title: string;
+  items: RichTextContent[];
+  ordered?: boolean;
+  cta?: GuidelinesCta;
+  className?: string;
+}
 
 export function GuidelinesBox({
   id,
@@ -8,7 +18,7 @@ export function GuidelinesBox({
   ordered = false,
   cta,
   className = '',
-}) {
+}: GuidelinesBoxProps) {
   const ListTag = ordered ? 'ol' : 'ul';
 
   return (

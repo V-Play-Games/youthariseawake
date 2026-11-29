@@ -1,10 +1,18 @@
+interface ThemeBoxProps {
+  label: string;
+  quote: string;
+  accent?: 'navy' | 'saffron';
+  large?: boolean;
+  className?: string;
+}
+
 export function ThemeBox({
   label,
   quote,
   accent = 'saffron',
   large = false,
   className = '',
-}) {
+}: ThemeBoxProps) {
   const borderClass =
     accent === 'navy' ? 'border-l-navy' : 'border-l-saffron';
 

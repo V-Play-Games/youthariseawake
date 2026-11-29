@@ -1,4 +1,11 @@
-export function PageHero({ title, subtitle }) {
+import type { ReactNode } from 'react';
+
+interface PageHeroProps {
+  title: string;
+  subtitle: ReactNode;
+}
+
+export function PageHero({ title, subtitle }: PageHeroProps) {
   return (
     <section
       className="relative min-h-[300px] h-[45vh] flex items-center text-text-light bg-cover bg-center bg-no-repeat"

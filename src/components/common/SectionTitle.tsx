@@ -1,4 +1,14 @@
-export function SectionTitle({ title, subtitle, className = '' }) {
+interface SectionTitleProps {
+  title: string;
+  subtitle?: string;
+  className?: string;
+}
+
+export function SectionTitle({
+  title,
+  subtitle,
+  className = '',
+}: SectionTitleProps) {
   return (
     <div className={`text-center mb-14 relative ${className}`.trim()}>
       <h2 className="text-[1.85rem] md:text-[2.5rem] text-navy mb-2">

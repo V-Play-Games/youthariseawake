@@ -1,13 +1,19 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../../data/siteConfig';
+import type { NavChildLink } from '../../types';
 import { ChevronDownIcon } from '../common/Icons';
 
-function DropdownLink({ item, onNavigate }) {
+interface DropdownLinkProps {
+  item: NavChildLink;
+  onNavigate: () => void;
+}
+
+function DropdownLink({ item, onNavigate }: DropdownLinkProps) {
   const baseClass =
     'block px-6 py-2.5 text-text-dark font-medium text-[0.9rem] transition-colors duration-200 hover:bg-gray-light hover:text-saffron';
 
-  if (item.external) {
+  if (item.external && item.href) {
     return (
       <a
         href={item.href}
@@ -22,26 +28,32 @@ function DropdownLink({ item, onNavigate }) {
   }
 
   return (
-    <Link to={item.to} className={baseClass} onClick={onNavigate}>
+    <Link to={item.to ?? '/'} className={baseClass} onClick={onNavigate}>
       {item.label}
     </Link>
   );
 }
 
-export function Navbar({ mobileMenuOpen, onCloseMenu }) {
-  const [openDropdown, setOpenDropdown] = useState(null);
+interface NavbarProps {
+  mobileMenuOpen: boolean;
+  onCloseMenu: () => void;
+}
+
+export function Navbar({ mobileMenuOpen, onCloseMenu }: NavbarProps) {
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const handleClose = () => {
     setOpenDropdown(null);
     onCloseMenu();
   };
 
-  const handleToggleDropdown = (e, label) => {
+  const handleToggleDropdown = (
+    e: MouseEvent<HTMLAnchorElement>,
+    label: string,
+  ) => {
+    e.preventDefault();
     if (window.innerWidth <= 768) {
-      e.preventDefault();
       setOpenDropdown((prev) => (prev === label ? null : label));
-    } else {
-      e.preventDefault();
     }
   };
 
@@ -61,7 +73,7 @@ export function Navbar({ mobileMenuOpen, onCloseMenu }) {
           return (
             <li key={item.label} className="relative">
               <Link
-                to={item.to}
+                to={item.to ?? '/'}
                 onClick={handleClose}
                 className="relative font-sans text-[1.25rem] md:text-[0.95rem] font-semibold md:font-medium text-navy py-2 transition-colors duration-200 flex items-center gap-1 hover:text-saffron after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-saffron after:transition-all after:duration-200 hover:after:w-full"
               >
@@ -88,7 +100,7 @@ export function Navbar({ mobileMenuOpen, onCloseMenu }) {
                 isDropdownOpen ? 'block' : 'hidden md:block'
               }`}
             >
-              {item.children.map((child) => (
+              {item.children?.map((child) => (
                 <li key={child.label}>
                   <DropdownLink item={child} onNavigate={handleClose} />
                 </li>

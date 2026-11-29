@@ -1,4 +1,18 @@
-export function CoordinatorCard({ title, roleHeading, coordinators, email }) {
+import type { Coordinator } from '../../types';
+
+interface CoordinatorCardProps {
+  title: string;
+  roleHeading: string;
+  coordinators: Coordinator[];
+  email: string;
+}
+
+export function CoordinatorCard({
+  title,
+  roleHeading,
+  coordinators,
+  email,
+}: CoordinatorCardProps) {
   return (
     <div className="mt-16 bg-white rounded-[12px] p-8 md:p-10 shadow-yuva-sm border border-gray-light">
       <h3 className="text-[1.75rem] mb-4">{title}</h3>

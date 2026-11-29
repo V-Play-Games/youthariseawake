@@ -1,10 +1,11 @@
+import type { MouseEvent } from 'react';
 import { useScrollPosition } from '../../hooks/useScrollPosition';
 import { ArrowUpIcon } from '../common/Icons';
 
 export function ScrollToTop() {
   const isVisible = useScrollPosition(50);
 
-  const handleClick = (e) => {
+  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
