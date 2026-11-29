@@ -1,10 +1,20 @@
 import { motion } from 'framer-motion';
-import { STATS_DATA } from '../../data/homeData';
+import { VSM_YEARS } from '../../data/siteConfig';
 import { useIntersectionCounter } from '../../hooks/useIntersectionCounter';
-import { staggerGridVariants, staggerItemVariants, YUVA_VIEWPORT } from '../../lib/motion';
+import {
+  staggerGridVariants,
+  staggerItemVariants,
+  YUVA_VIEWPORT,
+} from '../../lib/motion';
+
+const STATS = [
+  { target: VSM_YEARS, suffix: ' Yrs', label: 'Inspiring Leadership' },
+  { target: 50, suffix: '+', label: 'Universities Represented' },
+  { target: 3000, suffix: '+', label: 'Enthusiastic Participants' },
+] as const;
 
 export function StatsSection() {
-  const { sectionRef, counts } = useIntersectionCounter(STATS_DATA);
+  const { sectionRef, counts } = useIntersectionCounter(STATS);
 
   return (
     <section ref={sectionRef} className="bg-saffron py-16 text-white">
@@ -16,7 +26,7 @@ export function StatsSection() {
           viewport={YUVA_VIEWPORT}
           className="flex flex-col md:flex-row justify-around text-center items-center gap-10 md:gap-4"
         >
-          {STATS_DATA.map((item, index) => (
+          {STATS.map((item, index) => (
             <motion.div key={item.label} variants={staggerItemVariants}>
               <h3 className="text-[3.5rem] font-extrabold text-white mb-1">
                 {counts[index]}

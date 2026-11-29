@@ -1,3 +1,4 @@
+import { formatPhoneDisplay } from '../../lib/format';
 import type { Coordinator } from '../../types';
 import { Reveal } from './Reveal';
 
@@ -29,7 +30,7 @@ export function CoordinatorCard({
                 href={`tel:${person.phone}`}
                 className="font-semibold text-saffron hover:text-saffron-hover transition-colors"
               >
-                {person.display}
+                {formatPhoneDisplay(person.phone)}
               </a>
             </p>
           ))}

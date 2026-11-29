@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { SITE_CONFIG } from '../../data/siteConfig';
 import { useScrollPosition } from '../../hooks/useScrollPosition';
 import { YUVA_EASE } from '../../lib/motion';
 import { Navbar } from './Navbar';
@@ -26,8 +25,8 @@ export function Header() {
           onClick={() => setMobileMenuOpen(false)}
         >
           <img
-            src={SITE_CONFIG.logo.src}
-            alt={SITE_CONFIG.logo.alt}
+            src="/img/brand/logo.png"
+            alt="YUVA Logo"
             className="h-[55px] block"
           />
         </Link>

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { SITE_CONFIG } from '../../data/siteConfig';
+import { SOCIAL_LINKS } from '../../data/siteConfig';
 import { YUVA_EASE } from '../../lib/motion';
 import type { SocialPlatformId } from '../../types';
 import { SocialIcon } from '../common/Icons';
@@ -21,7 +21,7 @@ export function SocialStrip() {
       </p>
 
       <div className="flex flex-wrap justify-center gap-6">
-        {SITE_CONFIG.socialLinks.map((social) => (
+        {SOCIAL_LINKS.map((social) => (
           <motion.a
             key={social.id}
             href={social.href}

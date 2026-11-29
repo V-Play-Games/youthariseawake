@@ -1,4 +1,3 @@
-import { MAP_EMBED_URL } from '../../data/contactData';
 import { Reveal } from '../common/Reveal';
 
 export function MapEmbed() {
@@ -7,7 +6,7 @@ export function MapEmbed() {
       <iframe
         id="gmap_canvas"
         title="G.B. Pant University of Agriculture and Technology Location Map"
-        src={MAP_EMBED_URL}
+        src="https://maps.google.com/maps?q=govind%20ballabh%20university%20pantnagar&t=&z=13&ie=UTF8&iwloc=&output=embed"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         className="w-full h-full border-0 rounded-[8px]"

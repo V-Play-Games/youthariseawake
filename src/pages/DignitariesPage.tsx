@@ -1,9 +1,8 @@
 import {
   CURRENT_DIGNITARIES,
-  DIGNITARIES_HERO,
-  DIGNITARIES_META,
   PAST_DIGNITARIES,
 } from '../data/dignitariesData';
+import { FESTIVAL_YEAR } from '../data/siteConfig';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { PageHero } from '../components/common/PageHero';
 import { SectionTitle } from '../components/common/SectionTitle';
@@ -11,20 +10,23 @@ import { DignitaryCard } from '../components/dignitaries/DignitaryCard';
 import { PastDignitariesAccordion } from '../components/dignitaries/PastDignitariesAccordion';
 
 export function DignitariesPage() {
-  useDocumentTitle(DIGNITARIES_META.title, DIGNITARIES_META.description);
+  useDocumentTitle(
+    `Dignitaries | YUVA ${FESTIVAL_YEAR}`,
+    `Eminent dignitaries, thinkers, spiritual leaders, and social reformers who have graced and are gracing YUVA ${FESTIVAL_YEAR}.`,
+  );
 
   return (
     <>
       <PageHero
-        title={DIGNITARIES_HERO.title}
-        subtitle={DIGNITARIES_HERO.subtitle}
+        title="Eminent Dignitaries"
+        subtitle={`Speakers & Guests of Honour for YUVA ${FESTIVAL_YEAR}`}
       />
 
       <section className="py-20">
         <div className="w-full max-w-[1200px] mx-auto px-6">
           <SectionTitle
             title="Guests of Honour"
-            subtitle="Distinguished minds guiding the 2027 festival sessions"
+            subtitle={`Distinguished minds guiding the ${FESTIVAL_YEAR} festival sessions`}
           />
 
           {CURRENT_DIGNITARIES.length === 0 ? (

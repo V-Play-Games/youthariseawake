@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { formatPhoneDisplay } from '../../lib/format';
 import { YUVA_EASE, YUVA_VIEWPORT } from '../../lib/motion';
 import type { CompetitionItem } from '../../types';
 import { ActionButton } from '../common/ActionButton';
@@ -132,7 +133,7 @@ export function CompetitionCard({ competition }: CompetitionCardProps) {
                   href={`tel:${coord.phone}`}
                   className="text-navy font-semibold hover:text-saffron transition-colors"
                 >
-                  {coord.display}
+                  {formatPhoneDisplay(coord.phone)}
                 </a>
               </span>
             ))}

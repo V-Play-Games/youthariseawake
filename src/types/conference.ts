@@ -8,26 +8,6 @@ export type CompetitionIconName =
   | 'document'
   | 'film';
 
-export interface ConferenceHeroData {
-  title: string;
-  editionNumber: string;
-  editionSuffix: string;
-  subtitleTail: string;
-}
-
-export interface ConferenceAboutData {
-  heading: string;
-  paragraphs: string[];
-  poster: {
-    src: string;
-    alt: string;
-  };
-  centralTheme: {
-    label: string;
-    quote: string;
-  };
-}
-
 export interface SubthemeItem {
   number: string;
   title: string;

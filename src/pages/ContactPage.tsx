@@ -1,11 +1,8 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
-import {
-  CONTACT_EMAILS,
-  CONTACT_HERO,
-  CONTACT_META,
-  CONTACT_PHONES,
-  CONTACT_VENUE,
-} from '../data/contactData';
+import { CONFERENCE_CONTACT } from '../data/conferenceData';
+import { DEBATE_CONTACT } from '../data/debateData';
+import { FESTIVAL_YEAR, OFFICIAL_EMAILS, VENUE } from '../data/siteConfig';
+import { formatPhoneDisplay } from '../lib/format';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { PageHero } from '../components/common/PageHero';
 import { ContactInfoCard } from '../components/contact/ContactInfoCard';
@@ -13,11 +10,14 @@ import { MapEmbed } from '../components/contact/MapEmbed';
 import { SocialStrip } from '../components/contact/SocialStrip';
 
 export function ContactPage() {
-  useDocumentTitle(CONTACT_META.title, CONTACT_META.description);
+  useDocumentTitle(
+    `Contact Us | YUVA ${FESTIVAL_YEAR}`,
+    `Get in touch with Vivekanand Swadhyay Mandal for YUVA ${FESTIVAL_YEAR} queries, registrations, venues, or coordination.`,
+  );
 
   return (
     <>
-      <PageHero title={CONTACT_HERO.title} subtitle={CONTACT_HERO.subtitle} />
+      <PageHero title="Contact Us" subtitle="Get in Touch with Team VSM" />
 
       <section className="py-20">
         <div className="w-full max-w-[1200px] mx-auto px-6">
@@ -25,64 +25,79 @@ export function ContactPage() {
             <div className="flex flex-col gap-6">
               <ContactInfoCard
                 icon={<MapPin className="w-6 h-6" aria-hidden="true" />}
-                title={CONTACT_VENUE.title}
+                title="Event Venue Address"
               >
-                {CONTACT_VENUE.lines.map((line) => (
-                  <p key={line} className="m-0 text-[0.95rem] text-gray-dark">
-                    {line}
-                  </p>
-                ))}
+                <p className="m-0 text-[0.95rem] text-gray-dark">{VENUE.full}</p>
+                <p className="m-0 text-[0.95rem] text-gray-dark">
+                  Udham Singh Nagar (263145) – Uttarakhand, India
+                </p>
               </ContactInfoCard>
 
               <ContactInfoCard
                 icon={<Phone className="w-6 h-6" aria-hidden="true" />}
-                title={CONTACT_PHONES.title}
+                title="Phone Contacts"
               >
-                {CONTACT_PHONES.groups.map((group, idx) => (
-                  <p
-                    key={group.heading}
-                    className={`text-[0.95rem] text-gray-dark ${
-                      idx === 0 ? 'mb-2' : 'm-0'
-                    }`}
-                  >
-                    <strong className="font-bold text-navy">
-                      {group.heading}
-                    </strong>
-                    <br />
-                    {group.people.map((person, pIdx) => (
-                      <span key={person.phone}>
-                        {person.name}:{' '}
-                        <a
-                          href={`tel:${person.phone}`}
-                          className="font-semibold text-gray-dark hover:text-saffron transition-colors"
-                        >
-                          {person.display}
-                        </a>
-                        {pIdx < group.people.length - 1 && <br />}
-                      </span>
-                    ))}
-                  </p>
-                ))}
+                <p className="text-[0.95rem] text-gray-dark mb-2">
+                  <strong className="font-bold text-navy">
+                    National Youth Conference (Manthan):
+                  </strong>
+                  <br />
+                  {CONFERENCE_CONTACT.map((person, idx) => (
+                    <span key={person.phone}>
+                      {person.name}:{' '}
+                      <a
+                        href={`tel:${person.phone}`}
+                        className="font-semibold text-gray-dark hover:text-saffron transition-colors"
+                      >
+                        {formatPhoneDisplay(person.phone)}
+                      </a>
+                      {idx < CONFERENCE_CONTACT.length - 1 && <br />}
+                    </span>
+                  ))}
+                </p>
+
+                <p className="text-[0.95rem] text-gray-dark m-0">
+                  <strong className="font-bold text-navy">
+                    National Debate Competition (Udbhav):
+                  </strong>
+                  <br />
+                  {DEBATE_CONTACT.map((person, idx) => (
+                    <span key={person.phone}>
+                      {person.name}:{' '}
+                      <a
+                        href={`tel:${person.phone}`}
+                        className="font-semibold text-gray-dark hover:text-saffron transition-colors"
+                      >
+                        {formatPhoneDisplay(person.phone)}
+                      </a>
+                      {idx < DEBATE_CONTACT.length - 1 && <br />}
+                    </span>
+                  ))}
+                </p>
               </ContactInfoCard>
 
               <ContactInfoCard
                 icon={<Mail className="w-6 h-6" aria-hidden="true" />}
-                title={CONTACT_EMAILS.title}
+                title="Official Email Addresses"
               >
-                {CONTACT_EMAILS.items.map((item) => (
-                  <p
-                    key={item.email}
-                    className="m-0 text-[0.95rem] text-gray-dark"
+                <p className="m-0 text-[0.95rem] text-gray-dark">
+                  For Conference:{' '}
+                  <a
+                    href={`mailto:${OFFICIAL_EMAILS.conference}`}
+                    className="text-gray-dark hover:text-saffron transition-colors"
                   >
-                    {item.label}{' '}
-                    <a
-                      href={`mailto:${item.email}`}
-                      className="text-gray-dark hover:text-saffron transition-colors"
-                    >
-                      {item.email}
-                    </a>
-                  </p>
-                ))}
+                    {OFFICIAL_EMAILS.conference}
+                  </a>
+                </p>
+                <p className="m-0 text-[0.95rem] text-gray-dark">
+                  For Debate:{' '}
+                  <a
+                    href={`mailto:${OFFICIAL_EMAILS.debate}`}
+                    className="text-gray-dark hover:text-saffron transition-colors"
+                  >
+                    {OFFICIAL_EMAILS.debate}
+                  </a>
+                </p>
               </ContactInfoCard>
             </div>
 

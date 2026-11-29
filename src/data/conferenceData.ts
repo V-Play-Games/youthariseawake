@@ -1,43 +1,20 @@
-import type {
-  CompetitionItem,
-  ConferenceAboutData,
-  ConferenceHeroData,
-  EventContactData,
-  GuidelinesData,
-  PageMeta,
-  SubthemeItem,
-} from '../types';
+import type { CompetitionItem, Coordinator, SubthemeItem } from '../types';
+import {
+  DEADLINES,
+  EVENT_DATES,
+  FESTIVAL_YEAR,
+  FORM_LINKS,
+  VENUE,
+} from './siteConfig';
 
-export const CONFERENCE_META: PageMeta = {
-  title: 'Manthan 2027 | National Youth Conference',
-  description:
-    'Manthan: 22nd National Youth Conference under YUVA 2027. Theme: Developing the Indian Model of Sustainable and Inclusive Development: Roles and Responsibilities of Indian Youth.',
-};
+export const CONFERENCE_THEME =
+  'Developing the Indian Model of Sustainable and Inclusive Development: Roles and Responsibilities of Indian Youth';
 
-export const CONFERENCE_HERO: ConferenceHeroData = {
-  title: 'Manthan 2027',
-  editionNumber: '22',
-  editionSuffix: 'nd',
-  subtitleTail: 'National Youth Conference · January 12-13, 2027',
-};
-
-export const CONFERENCE_ABOUT: ConferenceAboutData = {
-  heading: 'About The Conference',
-  paragraphs: [
-    'India stands at the crossroads of its ancient cultural heritage and a dynamic digital future. Our heritage is a living force that provides national identity and unity, while our digitally native youth possess the fluency to drive innovation and growth. The central challenge is bridging these two worlds.',
-    'Our youth are the essential solution—a natural bridge between the past and the future. With their energy, ideas, and technological savvy, they are uniquely positioned to reimagine our cultural legacy in a contemporary context.',
-    "By harnessing digital platforms, they can preserve traditional arts, share ancient wisdom with a global audience, and create new expressions that blend the old with the new. This process strengthens our cultural fabric, creates economic opportunities, and enhances India's soft power on the global stage. Empowering our youth with both cultural values and digital skills is a fundamental necessity for nation-building.",
-  ],
-  poster: {
-    src: '/img/posters/manthan-poster.png',
-    alt: 'Manthan poster artwork',
-  },
-  centralTheme: {
-    label: 'Conference Central Theme',
-    quote:
-      '"Developing the Indian Model of Sustainable and Inclusive Development: Roles and Responsibilities of Indian Youth"',
-  },
-};
+export const CONFERENCE_CONTACT: Coordinator[] = [
+  { name: 'Tannu Kalauni', phone: '9058067550' },
+  { name: 'Kavya Upadhyay', phone: '9389913527' },
+  { name: 'Saksham Chhabra', phone: '9389801077' },
+];
 
 export const CONFERENCE_SUBTHEMES: SubthemeItem[] = [
   {
@@ -81,11 +58,11 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
     description:
       "SAMADHAN is a premier innovation platform designed to bridge the gap between visionary problem-solvers and industry leadership. Hosted under MANTHAN, the 22nd National Youth Conference, this event challenges driven youth, early-stage start-ups, and tech enthusiasts to engineer practical solutions for India's most pressing real-world challenges. Rather than a traditional competition, SAMADHAN operates as a dynamic launchpad for scalable impact. Participants are invited to build and present physical working models or functional software prototypes addressing critical national themes.",
     meta: [
-      { label: 'Dates', value: '12–13 January 2027' },
-      { label: 'Venue', value: 'GBPUAT, Pantnagar' },
+      { label: 'Dates', value: EVENT_DATES.manthan },
+      { label: 'Venue', value: VENUE.short },
       {
         label: 'Registration Deadline',
-        value: '10 December 2026',
+        value: DEADLINES.manthanCompetitions,
         highlight: true,
       },
       { label: 'Team Size', value: 'Individual or up to 3 Members' },
@@ -122,24 +99,24 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
           [
             { strong: 'Round 1 (Online Executive Summary):' },
             ' Submit a conceptual brief (max 1500 words) articulating the Problem Statement, Proposed Solution, 2–3 Logical Arguments, and supporting data by ',
-            { strong: 'December 10, 2026' },
+            { strong: DEADLINES.manthanCompetitions },
             '.',
           ],
           [
             { strong: 'Round 2 (Final On-Campus Pitch):' },
             ' Shortlisted teams demonstrate solutions practically via a Physical Working Model, Functional Software Prototype, or suitable working format on ',
-            { strong: 'January 12–13, 2027' },
+            { strong: EVENT_DATES.manthan },
             ' at Pantnagar. Each team is allotted 10 minutes to present to the jury.',
           ],
         ],
       },
     ],
     coordinators: [
-      { name: 'Akshat Gupta', phone: '8077740419', display: '+91 80777 40419' },
-      { name: 'Palak Pandey', phone: '6398038061', display: '+91 63980 38061' },
+      { name: 'Akshat Gupta', phone: '8077740419' },
+      { name: 'Palak Pandey', phone: '6398038061' },
     ],
     brochureHref: '/docs/samadhan-brochure.pdf',
-    registerHref: 'https://forms.gle/6RnbJbcr39h3rUw48',
+    registerHref: FORM_LINKS.conference,
   },
   {
     id: 'vichaardhara',
@@ -152,11 +129,11 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
     description:
       'An inter-team collaborative innovation challenge under MANTHAN: 22nd National Youth Conference, designed to foster creativity, critical thinking, teamwork, and problem-solving. Teams of three members develop solutions to a given problem statement, which will be passed through multiple relay rounds for other teams to refine with innovative ideas and improvements.',
     meta: [
-      { label: 'Dates', value: '12–13 January 2027' },
-      { label: 'Venue', value: 'GBPUAT, Pantnagar' },
+      { label: 'Dates', value: EVENT_DATES.manthan },
+      { label: 'Venue', value: VENUE.short },
       {
         label: 'Registration Deadline',
-        value: '10 December 2026',
+        value: DEADLINES.manthanCompetitions,
         highlight: true,
       },
       { label: 'Team Composition', value: 'Strictly 3 Members per Team' },
@@ -201,20 +178,12 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
       },
     ],
     coordinators: [
-      { name: 'Divya Sharma', phone: '9410576650', display: '+91 94105 76650' },
-      {
-        name: 'Chirag Bhatia',
-        phone: '6396297772',
-        display: '+91 63962 97772',
-      },
-      {
-        name: 'Manthan Sadana',
-        phone: '9837624661',
-        display: '+91 98376 24661',
-      },
+      { name: 'Divya Sharma', phone: '9410576650' },
+      { name: 'Chirag Bhatia', phone: '6396297772' },
+      { name: 'Manthan Sadana', phone: '9837624661' },
     ],
     brochureHref: '/docs/vichaardhara-brochure.pdf',
-    registerHref: 'https://forms.gle/6RnbJbcr39h3rUw48',
+    registerHref: FORM_LINKS.conference,
   },
   {
     id: 'infographic',
@@ -227,11 +196,11 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
     description:
       'The Infographic Contest, organised under MANTHAN: 22nd National Youth Conference by Vivekanand Swadhyay Mandal, GBPUAT Pantnagar, invites students, researchers, and innovators to present creative, research-based solutions through infographic posters. The competition challenges forward-thinking minds to design data-driven visual solutions centered on four subthemes.',
     meta: [
-      { label: 'Dates', value: '12–13 January 2027' },
-      { label: 'Venue', value: 'GBPUAT, Pantnagar' },
+      { label: 'Dates', value: EVENT_DATES.manthan },
+      { label: 'Venue', value: VENUE.short },
       {
         label: 'Registration Deadline',
-        value: '10 December 2026',
+        value: DEADLINES.manthanCompetitions,
         highlight: true,
       },
       { label: 'Poster Dimensions', value: 'A3 Size Physical Print' },
@@ -277,25 +246,9 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
         ],
       },
     ],
-    coordinators: [
-      {
-        name: 'Saksham Chhabra',
-        phone: '9389801077',
-        display: '+91 93898 01077',
-      },
-      {
-        name: 'Kavya Upadhyay',
-        phone: '9389913527',
-        display: '+91 93899 13527',
-      },
-      {
-        name: 'Tannu Kalauni',
-        phone: '9058067550',
-        display: '+91 90580 67550',
-      },
-    ],
+    coordinators: [...CONFERENCE_CONTACT].reverse(),
     brochureHref: '/docs/infographic-brochure.pdf',
-    registerHref: 'https://forms.gle/6RnbJbcr39h3rUw48',
+    registerHref: FORM_LINKS.conference,
   },
   {
     id: 'sanchaar',
@@ -305,14 +258,13 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
     tag: 'Media & Journalism Challenge',
     title: 'SANCHAAR',
     tagline: 'The Newsroom Contest · “Arise, Awake, and Let Your Stories Lead.”',
-    description:
-      'SANCHAAR brings the excitement of journalism and media to life where participants take on the roles of reporters, editors, and content creators to become the voice behind the stories. From capturing live moments, crafting compelling articles to creating engaging news videos, experience the world of reporting, editing, and storytelling at the national youth awakening festival YUVA 2027! Includes an exclusive Content Creation Workshop for participants.',
+    description: `SANCHAAR brings the excitement of journalism and media to life where participants take on the roles of reporters, editors, and content creators to become the voice behind the stories. From capturing live moments, crafting compelling articles to creating engaging news videos, experience the world of reporting, editing, and storytelling at the national youth awakening festival YUVA ${FESTIVAL_YEAR}! Includes an exclusive Content Creation Workshop for participants.`,
     meta: [
-      { label: 'Dates', value: '12–13 January 2027' },
-      { label: 'Venue', value: 'GBPUAT, Pantnagar' },
+      { label: 'Dates', value: EVENT_DATES.manthan },
+      { label: 'Venue', value: VENUE.short },
       {
         label: 'Registration Deadline',
-        value: '10 December 2026',
+        value: DEADLINES.manthanCompetitions,
         highlight: true,
       },
       { label: 'Team Size', value: 'Max 3 Members per Team' },
@@ -329,7 +281,7 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
               'Cover festival activities comprehensively from 12th Jan until forenoon of 13th Jan. Submit ',
               { strong: 'three reels' },
               ' (max 45 seconds each). Final submission by ',
-              { strong: '11:00 AM on Jan 13, 2027' },
+              { strong: `11:00 AM on Jan 13, ${FESTIVAL_YEAR}` },
               '.',
             ],
           },
@@ -339,7 +291,7 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
               "Prepare news articles covering the day's activities and complete event documentation. Submit ",
               { strong: 'four articles' },
               ' (two 500-word short and two 1000-word long articles) by ',
-              { strong: '11:00 AM on Jan 13, 2027' },
+              { strong: `11:00 AM on Jan 13, ${FESTIVAL_YEAR}` },
               '.',
             ],
           },
@@ -349,7 +301,7 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
               'Produce newsroom-studio style comprehensive video coverage. Submit ',
               { strong: 'one video' },
               ' in .mp4 format of 3 minutes duration by ',
-              { strong: '11:00 AM on Jan 13, 2027' },
+              { strong: `11:00 AM on Jan 13, ${FESTIVAL_YEAR}` },
               '.',
             ],
           },
@@ -371,103 +323,10 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
       },
     ],
     coordinators: [
-      {
-        name: 'Anshika Goyal',
-        phone: '9286860158',
-        display: '+91 92868 60158',
-      },
-      { name: 'Khushi Yadav', phone: '7217460836', display: '+91 72174 60836' },
+      { name: 'Anshika Goyal', phone: '9286860158' },
+      { name: 'Khushi Yadav', phone: '7217460836' },
     ],
     brochureHref: '/docs/sanchaar-brochure.pdf',
-    registerHref: 'https://forms.gle/6RnbJbcr39h3rUw48',
+    registerHref: FORM_LINKS.conference,
   },
 ];
-
-export const PAPER_GUIDELINES: GuidelinesData = {
-  title: 'Guidelines For Paper Submission',
-  items: [
-    [
-      { strong: 'Language & Submission Format:' },
-      ' All papers must be written exclusively in English. Submissions must be in Microsoft Word format (',
-      { strong: '.doc' },
-      ' or ',
-      { strong: '.docx' },
-      '). Incomplete submissions will not be considered.',
-    ],
-    [
-      { strong: 'Author Collaboration:' },
-      " Teams of up to three authors may submit a paper on any designated subtheme. Papers must include the title, authors' full names, and affiliated institutions.",
-    ],
-    [
-      { strong: 'Paper Content & Word Count:' },
-      ' Submissions should be between 2000 to 3000 words, excluding references. Standard abbreviations may be used. All figures, graphs, and tables must be of high quality.',
-    ],
-    [
-      { strong: 'Formatting Requirements:' },
-      ' Papers should be formatted using Times New Roman 12-point font, single spacing, with one-inch margins on all sides and standard 8.5x11 inch page dimensions.',
-    ],
-    [
-      { strong: 'Academic Integrity:' },
-      ' Papers must be original work and properly cited. Plagiarism will not be tolerated.',
-    ],
-    [
-      { strong: 'Important Date:' },
-      ' The last date of paper submission is ',
-      { strong: 'November 15, 2026' },
-      '.',
-    ],
-  ],
-  cta: {
-    heading: 'Conference Template & Forms',
-    subheading:
-      'Download the template and complete your submission via Google Forms.',
-    actions: [
-      {
-        label: 'Register for Manthan',
-        href: 'https://forms.gle/6RnbJbcr39h3rUw48',
-        variant: 'primary',
-      },
-      {
-        label: 'Submit Research Paper',
-        href: 'https://forms.gle/JZ5s1Binujg3w5mx8',
-        variant: 'primary',
-      },
-      {
-        label: 'Download Paper Template',
-        href: '/docs/nyc-template.docx',
-        variant: 'secondary',
-        download: true,
-      },
-    ],
-  },
-};
-
-export const CONFERENCE_ACCOMMODATION: GuidelinesData = {
-  id: 'accommodation',
-  title: 'Accommodation',
-  ordered: true,
-  items: [
-    [
-      'Accommodation will be provided from the evening of 11 Jan, 2027 to 13 Jan, 2027.',
-    ],
-    ['Meals will be provided from 12 Jan, 2027 to 13 Jan, 2027.'],
-    [
-      'Participants are requested to make their own arrangements for accommodation and meals beyond the aforementioned period.',
-    ],
-  ],
-};
-
-export const CONFERENCE_CONTACT: EventContactData = {
-  title: 'Contact Info for Manthan',
-  roleHeading: 'Conference Coordinators',
-  coordinators: [
-    { name: 'Tannu Kalauni', phone: '9058067550', display: '+91 90580 67550' },
-    { name: 'Kavya Upadhyay', phone: '9389913527', display: '+91 93899 13527' },
-    {
-      name: 'Saksham Chhabra',
-      phone: '9389801077',
-      display: '+91 93898 01077',
-    },
-  ],
-  email: 'iyc.pantnagar@gmail.com',
-};

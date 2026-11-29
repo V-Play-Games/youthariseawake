@@ -4,8 +4,3 @@ export interface DignitaryItem {
   image: string;
   bio?: string;
 }
-
-export interface DignitariesHeroData {
-  title: string;
-  subtitle: string;
-}

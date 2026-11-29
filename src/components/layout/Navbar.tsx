@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { SITE_CONFIG } from '../../data/siteConfig';
+import { NAV_ITEMS } from '../../data/siteConfig';
 import { YUVA_EASE } from '../../lib/motion';
 import type { NavChildLink } from '../../types';
 
@@ -66,7 +66,7 @@ export function Navbar({ mobileMenuOpen, onCloseMenu }: NavbarProps) {
     <>
       {/* Desktop navigation */}
       <ul className="hidden md:flex md:items-center md:gap-7 list-none">
-        {SITE_CONFIG.navItems.map((item) => {
+        {NAV_ITEMS.map((item) => {
           const hasChildren = Boolean(item.children?.length);
           const isHovered = hoveredDesktopDropdown === item.label;
 
@@ -135,7 +135,7 @@ export function Navbar({ mobileMenuOpen, onCloseMenu }: NavbarProps) {
             transition={{ duration: 0.28, ease: YUVA_EASE }}
             className="md:hidden list-none fixed top-[70px] left-0 w-full h-[calc(100vh-70px)] bg-white flex flex-col px-6 py-12 gap-8 shadow-yuva-lg overflow-y-auto z-[999]"
           >
-            {SITE_CONFIG.navItems.map((item) => {
+            {NAV_ITEMS.map((item) => {
               const hasChildren = Boolean(item.children?.length);
               const isDropdownOpen = openMobileDropdown === item.label;
 

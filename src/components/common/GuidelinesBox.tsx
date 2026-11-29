@@ -1,24 +1,24 @@
-import type { GuidelinesCta, RichTextContent } from '../../types';
+import type { ReactNode } from 'react';
+import type { GuidelinesCta } from '../../types';
 import { ActionButton } from './ActionButton';
 import { Reveal } from './Reveal';
-import { RichText } from './RichText';
 
 interface GuidelinesBoxProps {
   id?: string;
   title: string;
-  items: RichTextContent[];
   ordered?: boolean;
   cta?: GuidelinesCta;
   className?: string;
+  children: ReactNode;
 }
 
 export function GuidelinesBox({
   id,
   title,
-  items,
   ordered = false,
   cta,
   className = '',
+  children,
 }: GuidelinesBoxProps) {
   const ListTag = ordered ? 'ol' : 'ul';
 
@@ -32,15 +32,11 @@ export function GuidelinesBox({
       </h3>
 
       <ListTag
-        className={`pl-6 space-y-3 ${cta ? 'mb-8' : 'mb-0'} ${
+        className={`pl-6 space-y-3 text-[1.05rem] text-gray-dark ${cta ? 'mb-8' : 'mb-0'} ${
           ordered ? 'list-decimal' : 'list-disc'
         }`}
       >
-        {items.map((item, idx) => (
-          <li key={idx} className="text-[1.05rem] text-gray-dark">
-            <RichText segments={item} />
-          </li>
-        ))}
+        {children}
       </ListTag>
 
       {cta && (

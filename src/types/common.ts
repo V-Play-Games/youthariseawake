@@ -15,15 +15,9 @@ export interface ActionLinkItem {
   variant?: ButtonVariant;
 }
 
-export interface PageMeta {
-  title: string;
-  description: string;
-}
-
 export interface Coordinator {
   name: string;
   phone: string;
-  display: string;
 }
 
 export interface GuidelinesCta {
@@ -31,19 +25,4 @@ export interface GuidelinesCta {
   subheading?: string;
   centered?: boolean;
   actions: ActionLinkItem[];
-}
-
-export interface GuidelinesData {
-  id?: string;
-  title: string;
-  ordered?: boolean;
-  items: RichTextContent[];
-  cta?: GuidelinesCta;
-}
-
-export interface EventContactData {
-  title: string;
-  roleHeading: string;
-  coordinators: Coordinator[];
-  email: string;
 }

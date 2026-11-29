@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { animate, useInView } from 'framer-motion';
-import type { StatItem } from '../types';
 
 interface UseIntersectionCounterResult {
   sectionRef: RefObject<HTMLElement | null>;
@@ -8,7 +7,7 @@ interface UseIntersectionCounterResult {
 }
 
 export function useIntersectionCounter(
-  stats: readonly StatItem[],
+  stats: readonly { target: number }[],
 ): UseIntersectionCounterResult {
   const sectionRef = useRef<HTMLElement | null>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });

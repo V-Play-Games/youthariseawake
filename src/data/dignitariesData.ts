@@ -1,19 +1,4 @@
-import type {
-  DignitariesHeroData,
-  DignitaryItem,
-  PageMeta,
-} from '../types';
-
-export const DIGNITARIES_META: PageMeta = {
-  title: 'Dignitaries | YUVA 2027',
-  description:
-    'Eminent dignitaries, thinkers, spiritual leaders, and social reformers who have graced and are gracing YUVA 2027.',
-};
-
-export const DIGNITARIES_HERO: DignitariesHeroData = {
-  title: 'Eminent Dignitaries',
-  subtitle: 'Speakers & Guests of Honour for YUVA 2027',
-};
+import type { DignitaryItem } from '../types';
 
 export const CURRENT_DIGNITARIES: DignitaryItem[] = [];
 
