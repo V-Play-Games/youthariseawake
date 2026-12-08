@@ -3,7 +3,6 @@ import {
   DEADLINES,
   EVENT_DATES,
   FESTIVAL_YEAR,
-  FORM_LINKS,
   VENUE,
 } from './siteConfig';
 
@@ -116,7 +115,7 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
       { name: 'Palak Pandey', phone: '6398038061' },
     ],
     brochureHref: '/docs/samadhan-brochure.pdf',
-    registerHref: FORM_LINKS.conference,
+    registerHref: "https://forms.gle/Ypc5cGX3CqNZ5Dkt8",
   },
   {
     id: 'vichaardhara',
@@ -183,7 +182,7 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
       { name: 'Manthan Sadana', phone: '9837624661' },
     ],
     brochureHref: '/docs/vichaardhara-brochure.pdf',
-    registerHref: FORM_LINKS.conference,
+    registerHref: "https://docs.google.com/forms/d/1vdgZx_B2yisJxSHacn4uNHvmUsERpec6VhizVQZQ0CI/viewform",
   },
   {
     id: 'infographic',
@@ -248,7 +247,7 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
     ],
     coordinators: [...CONFERENCE_CONTACT].reverse(),
     brochureHref: '/docs/infographic-brochure.pdf',
-    registerHref: FORM_LINKS.conference,
+    registerHref: "https://docs.google.com/forms/d/1dnPJ_kH1mGYJh-PGD9yh3JmRagyA_63yIDO_4-84Lco/viewform",
   },
   {
     id: 'sanchaar',
@@ -327,6 +326,6 @@ export const MANTHAN_COMPETITIONS: CompetitionItem[] = [
       { name: 'Khushi Yadav', phone: '7217460836' },
     ],
     brochureHref: '/docs/sanchaar-brochure.pdf',
-    registerHref: FORM_LINKS.conference,
+    registerHref: "https://docs.google.com/forms/d/1piPDQvzrLRwg8P_GfuwFQUFLCtJrmmSpamf_iYaRF_U/viewform",
   },
 ];
