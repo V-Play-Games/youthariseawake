@@ -20,7 +20,7 @@ export const OFFICIAL_EMAILS = {
 export const DEADLINES = {
   paperSubmission: 'November 15, 2026',
   debateRegistration: 'December 05, 2026',
-  manthanCompetitions: 'December 10, 2026',
+  manthanCompetitions: 'December 20, 2026',
 } as const;
 
 export const EVENT_DATES = {
