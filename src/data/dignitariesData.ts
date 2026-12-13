@@ -10,7 +10,12 @@ export const CURRENT_DIGNITARIES: DignitaryItem[] = [
     name: 'Shri Gaurav Anand',
     role: 'Environmental Engineer | Founder, Swacchatapukare Foundation',
     image: '/img/dignitaries/gaurav_anand.jpeg',
-  }
+  },
+ {
+    name: 'Shri Tathagat Barodh',
+    role: 'Organic Farmer & Agri-Entrepreneur | IIT Bombay Alumnus',
+    image: '/img/dignitaries/tathagat_barodh.jpeg',
+  },
 ];
 
 export const PAST_DIGNITARIES: DignitaryItem[] = [
