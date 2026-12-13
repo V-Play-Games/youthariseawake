@@ -3,7 +3,7 @@ import type { DignitaryItem } from '../types';
 export const CURRENT_DIGNITARIES: DignitaryItem[] = [
  {
     name: 'Dr. Anil Gourishetty',
-    role: 'Experimental Nuclear Physicist, Professor, IIT ROORKEE',
+    role: 'Experimental Nuclear Physicist, Professor, IIT Roorkee',
     image: '/img/dignitaries/anil_kumar.jpeg',
   },
   {
