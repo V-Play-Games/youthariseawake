@@ -1,6 +1,17 @@
 import type { DignitaryItem } from '../types';
 
-export const CURRENT_DIGNITARIES: DignitaryItem[] = [];
+export const CURRENT_DIGNITARIES: DignitaryItem[] = [
+ {
+    name: 'Dr. Anil Gourishetty',
+    role: 'Experimental Nuclear Physicist, Professor, IIT ROORKEE',
+    image: '/img/dignitaries/anil_kumar.jpeg',
+  },
+  {
+    name: 'Shri Gaurav Anand',
+    role: 'Environmental Engineer | Founder, Swacchatapukare Foundation',
+    image: '/img/dignitaries/gaurav_anand.jpeg',
+  }
+];
 
 export const PAST_DIGNITARIES: DignitaryItem[] = [
   {
