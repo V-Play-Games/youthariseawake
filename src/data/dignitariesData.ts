@@ -16,6 +16,11 @@ export const CURRENT_DIGNITARIES: DignitaryItem[] = [
     role: 'Organic Farmer & Agri-Entrepreneur | IIT Bombay Alumnus',
     image: '/img/dignitaries/tathagat_barodh.jpeg',
   },
+  {
+    name: 'Kumari Priyanka Gupta',
+    role: 'Sah Prant Sangathak, Vivekananda Kendra, Arunachal Prant',
+    image: '/img/dignitaries/priyanka_gupta.jpeg',
+  },
 ];
 
 export const PAST_DIGNITARIES: DignitaryItem[] = [
